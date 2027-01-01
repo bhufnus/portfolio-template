@@ -91,21 +91,15 @@ export const siteConfig = {
       highlights: [
         "Built PeppsTalk, a fullstack flashcard app with React, Java Spring Boot, MySQL, JWT auth, and Docker."
       ],
-      technologies: [
-        "Java",
-        "React",
-        "Node.js",
-        "MySQL",
-        "Docker",
-        "AWS"
-      ]
+      technologies: ["Java", "React", "Node.js", "MySQL", "Docker", "AWS"]
     },
     {
       title: "Pharmacy Technician",
       company: "CVS Pharmacy",
       period: "2016 – 2019",
       location: "Retail pharmacy",
-      description: "Certified pharmacy technician in a high-volume retail pharmacy.",
+      description:
+        "Certified pharmacy technician in a high-volume retail pharmacy.",
       highlights: [
         "Processed prescriptions and resolved insurance issues.",
         "Counseled patients on medications and pickup."
@@ -201,7 +195,7 @@ export const siteConfig = {
         }
       ],
       tech: ["Next.js", "React", "TypeScript", "Node.js"],
-      demo: "https://ares-web-f71r.onrender.com/",
+      demo: "https://ares-expedition-web.onrender.com/",
       github: null as string | null,
       featured: true
     },
