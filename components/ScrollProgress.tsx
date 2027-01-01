@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 
 export default function ScrollProgress() {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -10,8 +9,9 @@ export default function ScrollProgress() {
     const updateScrollProgress = () => {
       const scrollPx = document.documentElement.scrollTop;
       const winHeightPx =
-        document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (scrollPx / winHeightPx) * 100;
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+      const scrolled = winHeightPx > 0 ? (scrollPx / winHeightPx) * 100 : 0;
       setScrollProgress(scrolled);
     };
 
@@ -22,10 +22,10 @@ export default function ScrollProgress() {
   }, []);
 
   return (
-    <motion.div
-      className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 z-[100] origin-left"
-      style={{ scaleX: scrollProgress / 100 }}
-      initial={{ scaleX: 0 }}
+    <div
+      className="fixed top-0 left-0 right-0 h-0.5 bg-blue-700 dark:bg-blue-400 z-[100] origin-left"
+      style={{ transform: `scaleX(${scrollProgress / 100})` }}
+      aria-hidden
     />
   );
 }
